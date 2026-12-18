@@ -854,7 +854,7 @@
           pointer;
 
         background:
-          #163b57;
+          linear-gradient(180deg,#12809c,#0b7085);
 
         color:
           #fff;
@@ -938,10 +938,10 @@
           auto;
 
         background:
-          #092033;
+          linear-gradient(155deg,#0e4358,#06283a);
 
         border:
-          1px solid #2a5b7d;
+          1px solid rgba(255,255,255,.16);
 
         border-radius:
           18px;
@@ -970,7 +970,7 @@
           0 0 12px;
 
         color:
-          #a9c6d9;
+          rgba(214,238,248,.85);
 
       }
 
@@ -998,7 +998,7 @@
           50%;
 
         background:
-          #183b52;
+          rgba(255,255,255,.08);
 
         color:
           #fff;
@@ -1011,7 +1011,7 @@
       .pp-upgrades-coins {
 
         background:
-          #0d2d43;
+          rgba(0,0,0,.28);
 
         border-radius:
           12px;
@@ -1052,10 +1052,10 @@
       .pp-upgrade-card {
 
         background:
-          #0d2a3e;
+          linear-gradient(155deg,#0e4358,#082f3f);
 
         border:
-          1px solid #1d4965;
+          1px solid rgba(255,255,255,.14);
 
         border-radius:
           14px;
@@ -1081,7 +1081,7 @@
           12px;
 
         color:
-          #9db8c9;
+          rgba(214,238,248,.82);
 
         min-height:
           34px;
@@ -1113,10 +1113,16 @@
           11px;
 
         background:
-          #20a46b;
+          linear-gradient(180deg,#6fe3bc,#4dd0a8);
 
         color:
-          #fff;
+          #06251e;
+
+        min-height:
+          46px;
+
+        font-size:
+          14px;
 
         font-weight:
           800;
