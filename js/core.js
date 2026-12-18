@@ -1004,10 +1004,10 @@ function getSunPosition() {
   else { x = 350; y = 90; }
   return { x, y };
 }
+let _lastWeatherParticles = null; // visual: evita redesenhar chuva/neve a cada segundo
 function applyWeatherVisual() {
   const scene = $("scene"); if (!scene) return;
-  scene.className = "scene sky-" + WEATHERS[state.weather].sky;
-  weatherLayer.innerHTML = "";
+  scene.className = "scene sky-" + WEATHERS[state.weather].sky + " place-" + state.place;
   const w = state.weather;
   const sunGroup = document.getElementById("sunGroup");
   const moonGroup = document.getElementById("moonGroup");
@@ -1027,6 +1027,8 @@ function applyWeatherVisual() {
   const sunCore = sunGroup.querySelectorAll("circle")[1];
   sunCircle.setAttribute("cx", sunPos.x); sunCircle.setAttribute("cy", sunPos.y);
   sunCore.setAttribute("cx", sunPos.x); sunCore.setAttribute("cy", sunPos.y);
+  const sunReflect = document.getElementById("sunReflect");
+  if (sunReflect) sunReflect.setAttribute("transform", "translate(" + (sunPos.x - 330) + ",0)");
 
   if (w === "sun") {
     sunGroup.style.opacity = "1";
@@ -1046,6 +1048,9 @@ function applyWeatherVisual() {
     cloud1.setAttribute("opacity", "0.15"); cloud2.setAttribute("opacity", "0.1");
   }
 
+  if (w === _lastWeatherParticles) return; // partículas já desenhadas para este clima
+  _lastWeatherParticles = w;
+  weatherLayer.innerHTML = "";
   if (w === "rain") {
     for (let i = 0; i < 45; i++) {
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");

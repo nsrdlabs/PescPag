@@ -65,6 +65,71 @@ body{margin:0;background:#0a1929;color:#f4fbff;font-family:system-ui,-apple-syst
 #sunGroup, #moonGroup { transition: opacity 0.7s ease; }
 #cloud1, #cloud2, #darkClouds { transition: opacity 0.8s ease; }
 
+/* ===== Cena: cenários por local e profundidade (visual) ===== */
+.place-scenery{display:none}
+.scene.place-0 .place-scenery-0,.scene.place-1 .place-scenery-1,.scene.place-2 .place-scenery-2,.scene.place-3 .place-scenery-3,.scene.place-4 .place-scenery-4{display:block;animation:sceneryIn .8s ease}
+@keyframes sceneryIn{from{opacity:0}to{opacity:1}}
+.scene.place-0 .water-grad{fill:url(#waterLake)}
+.scene.place-1 .water-grad{fill:url(#waterRiver)}
+.scene.place-2 .water-grad{fill:url(#waterBeach)}
+.scene.place-3 .water-grad{fill:url(#waterSea)}
+.scene.place-4 .water-grad{fill:url(#waterDeep)}
+.sky-tint,.deep-tint{pointer-events:none;transition:opacity .8s ease}
+.scene.sky-rain .sky-tint{opacity:.16}
+.scene.sky-storm .sky-tint{opacity:.3}
+.scene.sky-night .sky-tint{opacity:.2}
+.scene.sky-fog .sky-tint{opacity:.1}
+.scene.sky-snow .sky-tint{opacity:.06}
+.scene.place-4 .deep-tint{opacity:.52}
+.scene.place-4 .birds{opacity:0}
+.scene.place-4 #sunGroup,.scene.place-4 #moonGroup{opacity:0 !important}
+.scene.place-4 #cloud1,.scene.place-4 #cloud2,.scene.place-4 #darkClouds{opacity:0 !important}
+.scene.place-4 #sunReflect,.scene.place-4 #moonReflect{opacity:0 !important}
+.scene.sky-rain .birds,.scene.sky-storm .birds,.scene.sky-night .birds,.scene.sky-fog .birds{opacity:0}
+.birds{transition:opacity .8s ease;animation:birdsDrift 26s ease-in-out infinite alternate}
+@keyframes birdsDrift{from{transform:translateX(0)}to{transform:translateX(26px)}}
+#sunReflect{transition:transform .8s ease,opacity .8s ease}
+.scene.sky-night #sunReflect,.scene.sky-rain #sunReflect,.scene.sky-storm #sunReflect{opacity:0}
+.scene.sky-fog #sunReflect{opacity:.3}
+.scene.sky-night #moonReflect{opacity:.9}
+.shimmer ellipse{animation:shimmerPulse 2.6s ease-in-out infinite alternate}
+.shimmer ellipse:nth-child(2n){animation-delay:-1.3s}
+@keyframes shimmerPulse{from{transform:translateX(-2.5px)}to{transform:translateX(2.5px)}}
+.sparkles ellipse{animation:sparklePulse 3.2s ease-in-out infinite alternate}
+.sparkles ellipse:nth-child(2n){animation-delay:-1.6s}
+@keyframes sparklePulse{from{opacity:.12}to{opacity:.42}}
+.lantern-glow{transition:opacity .8s ease}
+.scene.sky-night .lantern-glow,.scene.sky-storm .lantern-glow{opacity:1}
+.scene.sky-rain .lantern-glow{opacity:.75}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:swayMove 4.5s ease-in-out infinite alternate}
+@keyframes swayMove{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+.dragonfly{animation:dragonflyBob 3.4s ease-in-out infinite alternate}
+@keyframes dragonflyBob{from{transform:translate(0,0)}to{transform:translate(7px,-5px)}}
+.current-flow{animation:currentFlow 2.8s linear infinite}
+@keyframes currentFlow{to{stroke-dashoffset:-64}}
+.buoy-bob{animation:buoyBob 3s ease-in-out infinite alternate}
+@keyframes buoyBob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(2.6px) rotate(2deg)}}
+.jelly{animation:jellyBob 4.6s ease-in-out infinite alternate}
+.jelly-2{animation-duration:5.6s;animation-delay:-2s}
+@keyframes jellyBob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.bubble{animation:bubbleRise 4.2s ease-in infinite}
+.bubble-2{animation-duration:5.4s;animation-delay:-2s}
+.bubble-3{animation-duration:4.8s;animation-delay:-1s}
+@keyframes bubbleRise{0%{transform:translateY(0);opacity:0}18%{opacity:.7}100%{transform:translateY(-42px);opacity:0}}
+.wake-ring{transform-box:fill-box;transform-origin:center;animation:wakePulse 3.6s ease-out infinite}
+.wake-ring-2{animation-delay:-1.8s}
+@keyframes wakePulse{0%{transform:scale(.82);opacity:.4}100%{transform:scale(1.18);opacity:0}}
+.scarf{transform-box:fill-box;transform-origin:100% 30%;animation:scarfWave 2.4s ease-in-out infinite alternate}
+@keyframes scarfWave{from{transform:rotate(0)}to{transform:rotate(-7deg)}}
+/* Pivôs corretos das animações da cena */
+#rodGroup{transform-box:fill-box;transform-origin:12% 88%}
+#anglerArm{transform-box:fill-box;transform-origin:0% 70%}
+#anglerInner{transform-box:fill-box;transform-origin:50% 100%}
+#jumpingFish{transform-box:fill-box;transform-origin:center}
+.boat-bob{transform-box:fill-box;transform-origin:50% 88%}
+.bg-fish{transform-box:fill-box;transform-origin:center}
+
+
 .scene-status{
   position:absolute;top:10px;left:50%;transform:translateX(-50%);
   background:rgba(0,0,0,.65);color:#fff;

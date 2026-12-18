@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0a1929">
-<title>Pescaria Idle V13.1</title>
-<link rel="stylesheet" href="css/style.css?v=14.3">
+<title>Pescaria Idle</title>
+<link rel="stylesheet" href="css/style.css?v=15.2">
 </head>
 <body>
 
@@ -25,112 +25,432 @@
   </div>
 
   <div class="fish-screen">
-    <div class="scene sky-sun" id="scene">
+    <div class="scene sky-sun place-0" id="scene">
       <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="skySun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a7ca5"/><stop offset="45%" stop-color="#7fcdd6"/><stop offset="100%" stop-color="#f6d9a0"/></linearGradient>
-          <linearGradient id="skyRain" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c3540"/><stop offset="60%" stop-color="#3d4a58"/><stop offset="100%" stop-color="#5a6878"/></linearGradient>
-          <linearGradient id="skyStorm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f1820"/><stop offset="60%" stop-color="#1a2535"/><stop offset="100%" stop-color="#2a3548"/></linearGradient>
-          <linearGradient id="skyFog" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a98a8"/><stop offset="50%" stop-color="#b0bcc8"/><stop offset="100%" stop-color="#d0d8e0"/></linearGradient>
-          <linearGradient id="skySnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a7a9a"/><stop offset="50%" stop-color="#98b0c8"/><stop offset="100%" stop-color="#d8e4f0"/></linearGradient>
-          <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a1a2e"/><stop offset="50%" stop-color="#1a2540"/><stop offset="100%" stop-color="#2a3a55"/></linearGradient>
-          <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4fb3d9"/><stop offset="35%" stop-color="#2a7fa8"/><stop offset="100%" stop-color="#0b3b55"/></linearGradient>
-          <radialGradient id="sunGrad" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#fff8d4"/><stop offset="60%" stop-color="#ffe18b"/><stop offset="100%" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
-          <radialGradient id="moonGrad" cx="0.4" cy="0.4" r="0.6"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#f4f4e8"/><stop offset="100%" stop-color="#d8d8c8"/></radialGradient>
-          <linearGradient id="boatHull" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a06e34"/><stop offset="50%" stop-color="#7a4a1f"/><stop offset="100%" stop-color="#4a2a10"/></linearGradient>
-          <linearGradient id="boatDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d9b280"/><stop offset="100%" stop-color="#a06e34"/></linearGradient>
+          <linearGradient id="skySun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f6fb4"/><stop offset="42%" stop-color="#6fc3df"/><stop offset="78%" stop-color="#bfe8dd"/><stop offset="100%" stop-color="#ffe3a3"/></linearGradient>
+          <linearGradient id="skyRain" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c3540"/><stop offset="60%" stop-color="#3d4a58"/><stop offset="100%" stop-color="#6b7c8c"/></linearGradient>
+          <linearGradient id="skyStorm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d1622"/><stop offset="60%" stop-color="#1a2535"/><stop offset="100%" stop-color="#33435c"/></linearGradient>
+          <linearGradient id="skyFog" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a98a8"/><stop offset="50%" stop-color="#b6c2cc"/><stop offset="100%" stop-color="#dde5ea"/></linearGradient>
+          <linearGradient id="skySnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a7a9a"/><stop offset="50%" stop-color="#a8c2d8"/><stop offset="100%" stop-color="#e6eff7"/></linearGradient>
+          <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#060f24"/><stop offset="48%" stop-color="#12264a"/><stop offset="82%" stop-color="#1d3a5f"/><stop offset="100%" stop-color="#2a5a72"/></linearGradient>
+          <linearGradient id="waterLake" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5fbfd0"/><stop offset="32%" stop-color="#27829c"/><stop offset="100%" stop-color="#0a3d57"/></linearGradient>
+          <linearGradient id="waterRiver" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#63c2a8"/><stop offset="34%" stop-color="#2a8f7d"/><stop offset="100%" stop-color="#0b4a4a"/></linearGradient>
+          <linearGradient id="waterBeach" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6fe6d8"/><stop offset="34%" stop-color="#22aec9"/><stop offset="100%" stop-color="#0b5e86"/></linearGradient>
+          <linearGradient id="waterSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#45a5d8"/><stop offset="34%" stop-color="#1870ab"/><stop offset="100%" stop-color="#083a63"/></linearGradient>
+          <linearGradient id="waterDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#17436e"/><stop offset="36%" stop-color="#0c2a4e"/><stop offset="100%" stop-color="#030e1e"/></linearGradient>
+          <radialGradient id="sunGrad" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#fffbe0"/><stop offset="34%" stop-color="#ffe9a3" stop-opacity="0.95"/><stop offset="68%" stop-color="#ffd166" stop-opacity="0.45"/><stop offset="100%" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+          <radialGradient id="moonGrad" cx="0.4" cy="0.38" r="0.65"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#f2f2df"/><stop offset="100%" stop-color="#c9cdb4"/></radialGradient>
+          <radialGradient id="moonHalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#dfeaff" stop-opacity="0.55"/><stop offset="100%" stop-color="#dfeaff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="boatHull" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b57f3e"/><stop offset="46%" stop-color="#8a5726"/><stop offset="100%" stop-color="#54300f"/></linearGradient>
+          <linearGradient id="boatDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e6c48c"/><stop offset="100%" stop-color="#b57f3e"/></linearGradient>
           <radialGradient id="splashGrad" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="60%" stop-color="#bfe9ff" stop-opacity="0.6"/><stop offset="100%" stop-color="#bfe9ff" stop-opacity="0"/></radialGradient>
-          <linearGradient id="fishBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4fc3f7"/><stop offset="100%" stop-color="#0d47a1"/></linearGradient>
-          <linearGradient id="fishBodyCrit" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe38b"/><stop offset="100%" stop-color="#ff9f1c"/></linearGradient>
+          <linearGradient id="fishBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5fd0f7"/><stop offset="100%" stop-color="#0d47a1"/></linearGradient>
+          <linearGradient id="fishBodyCrit" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe9a3"/><stop offset="100%" stop-color="#ff9f1c"/></linearGradient>
+          <radialGradient id="lanternGrad" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#fff3c4" stop-opacity="0.95"/><stop offset="55%" stop-color="#ffd166" stop-opacity="0.45"/><stop offset="100%" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+          <radialGradient id="vignetteGrad" cx="0.5" cy="0.46" r="0.78"><stop offset="62%" stop-color="#02101c" stop-opacity="0"/><stop offset="100%" stop-color="#02101c" stop-opacity="0.34"/></radialGradient>
+          <radialGradient id="deepGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#7ef2e0" stop-opacity="0.8"/><stop offset="100%" stop-color="#7ef2e0" stop-opacity="0"/></radialGradient>
         </defs>
-        <rect class="sky-grad" x="0" y="0" width="400" height="120" fill="url(#skySun)"/>
+
+        <rect class="sky-grad" x="0" y="0" width="400" height="124" fill="url(#skySun)"/>
         <g id="sunGroup" style="opacity:1">
-          <circle cx="330" cy="50" r="42" fill="url(#sunGrad)"/>
-          <circle cx="330" cy="50" r="20" fill="#fff8d4" opacity="0.95"/>
+          <circle cx="330" cy="50" r="52" fill="url(#sunGrad)"/>
+          <circle cx="330" cy="50" r="19" fill="#fff6cf"/>
         </g>
         <g id="moonGroup" opacity="0">
-          <circle cx="330" cy="45" r="20" fill="url(#moonGrad)"/>
-          <circle cx="337" cy="42" r="17" fill="#e0e0d0" opacity="0.35"/>
+          <circle cx="330" cy="45" r="38" fill="url(#moonHalo)"/>
+          <circle cx="330" cy="45" r="17" fill="url(#moonGrad)"/>
+          <circle cx="324" cy="40" r="3.2" fill="#d5d8c2" opacity="0.7"/>
+          <circle cx="336" cy="51" r="2.4" fill="#d5d8c2" opacity="0.6"/>
+          <circle cx="331" cy="37" r="1.8" fill="#d5d8c2" opacity="0.55"/>
         </g>
-        <g id="cloud1" opacity="0.85">
-          <ellipse cx="60" cy="34" rx="28" ry="9" fill="#ffffff"/>
-          <ellipse cx="74" cy="29" rx="16" ry="11" fill="#ffffff"/>
-          <ellipse cx="46" cy="32" rx="13" ry="8" fill="#ffffff"/>
+        <g class="birds" stroke="#1d3a4a" stroke-width="1.7" fill="none" stroke-linecap="round" opacity="0.75">
+          <path d="M 96 44 q 5 -5 10 0 q 5 -5 10 0"/>
+          <path d="M 128 32 q 4 -4 8 0 q 4 -4 8 0"/>
+          <path d="M 74 60 q 3.5 -3.5 7 0 q 3.5 -3.5 7 0"/>
         </g>
-        <g id="cloud2" opacity="0.55">
-          <ellipse cx="180" cy="20" rx="20" ry="6" fill="#ffffff"/>
-          <ellipse cx="194" cy="16" rx="12" ry="8" fill="#ffffff"/>
+        <g id="cloud1" opacity="0.9">
+          <ellipse cx="60" cy="36" rx="30" ry="10" fill="#ffffff"/>
+          <ellipse cx="76" cy="30" rx="17" ry="12" fill="#ffffff"/>
+          <ellipse cx="45" cy="33" rx="14" ry="9" fill="#ffffff"/>
+          <ellipse cx="62" cy="41" rx="26" ry="6" fill="#dceef7"/>
+        </g>
+        <g id="cloud2" opacity="0.6">
+          <ellipse cx="185" cy="22" rx="22" ry="7" fill="#ffffff"/>
+          <ellipse cx="199" cy="17" rx="13" ry="9" fill="#ffffff"/>
+          <ellipse cx="172" cy="19" rx="10" ry="6" fill="#ffffff"/>
         </g>
         <g id="darkClouds" opacity="0">
-          <ellipse cx="80" cy="35" rx="45" ry="14" fill="#4a5568"/>
-          <ellipse cx="110" cy="28" rx="30" ry="18" fill="#3a4555"/>
-          <ellipse cx="50" cy="32" rx="28" ry="12" fill="#4a5568"/>
-          <ellipse cx="240" cy="25" rx="40" ry="12" fill="#3a4555"/>
-          <ellipse cx="270" cy="20" rx="25" ry="15" fill="#4a5568"/>
-          <ellipse cx="210" cy="22" rx="22" ry="10" fill="#3a4555"/>
-          <ellipse cx="350" cy="38" rx="35" ry="11" fill="#4a5568"/>
+          <ellipse cx="80" cy="36" rx="48" ry="15" fill="#46536a"/>
+          <ellipse cx="112" cy="28" rx="32" ry="19" fill="#37445a"/>
+          <ellipse cx="48" cy="33" rx="29" ry="13" fill="#46536a"/>
+          <ellipse cx="240" cy="26" rx="43" ry="13" fill="#37445a"/>
+          <ellipse cx="272" cy="20" rx="27" ry="16" fill="#46536a"/>
+          <ellipse cx="208" cy="23" rx="23" ry="11" fill="#37445a"/>
+          <ellipse cx="352" cy="39" rx="38" ry="12" fill="#46536a"/>
+          <ellipse cx="352" cy="31" rx="24" ry="13" fill="#37445a"/>
         </g>
-        <g id="weatherLayer"></g>
-        <rect x="0" y="120" width="400" height="140" fill="url(#waterGrad)"/>
-        <g id="waves1" opacity="0.55"><path d="M -50 122 q 25 -6 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0" fill="none" stroke="#bfe9ff" stroke-width="1.6"/></g>
-        <g id="waves2" opacity="0.35"><path d="M -50 128 q 30 -5 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#ffffff" stroke-width="1.2"/></g>
-        <g class="bg-fish f1" opacity="0.35"><g transform="translate(60, 200)"><ellipse cx="0" cy="0" rx="14" ry="6" fill="#9fd6ff"/><polygon points="12,-5 22,0 12,5" fill="#9fd6ff"/><circle cx="-8" cy="-1" r="1.2" fill="#0a2540"/></g></g>
-        <g class="bg-fish f2" opacity="0.28"><g transform="translate(240, 230)"><ellipse cx="0" cy="0" rx="18" ry="8" fill="#7ec8e3"/><polygon points="16,-7 28,0 16,7" fill="#7ec8e3"/><circle cx="-10" cy="-2" r="1.5" fill="#0a2540"/></g></g>
-        <g class="bg-fish f3" opacity="0.22"><g transform="translate(150, 175)"><ellipse cx="0" cy="0" rx="11" ry="5" fill="#b8e0f0"/><polygon points="9,-4 17,0 9,4" fill="#b8e0f0"/><circle cx="-6" cy="-1" r="1" fill="#0a2540"/></g></g>
-        <g transform="translate(0, 0)"><g class="boat-bob">
-          <ellipse cx="200" cy="160" rx="60" ry="5" fill="#000" opacity="0.32"/>
-          <path d="M 137 142 Q 135 132 152 130 L 248 130 Q 265 132 263 142 Q 240 158 200 158 Q 160 158 137 142 Z" fill="url(#boatHull)" stroke="#3d2410" stroke-width="1.5"/>
-          <path d="M 142 144 Q 200 150 258 144" fill="none" stroke="#d4a574" stroke-width="1.4" opacity="0.75"/>
-          <path d="M 152 130 L 248 130 Q 252 130 252 132 L 148 132 Q 148 130 152 130 Z" fill="url(#boatDeck)"/>
-          <line x1="148" y1="132" x2="252" y2="132" stroke="#6b3f1c" stroke-width="0.8" opacity="0.6"/>
-          <rect x="188" y="122" width="24" height="6" rx="2" fill="#8b5a2b" stroke="#4a2a10" stroke-width="0.8"/>
-          <g id="anglerInner">
-            <path d="M 194 122 L 192 116 L 208 116 L 206 122 Z" fill="#2c3e50" stroke="#1a1a1a" stroke-width="0.6"/>
-            <ellipse cx="192" cy="122" rx="4" ry="1.8" fill="#1a1a1a"/>
-            <ellipse cx="208" cy="122" rx="4" ry="1.8" fill="#1a1a1a"/>
-            <path d="M 191 98 Q 190 116 191 117 L 209 117 Q 210 116 209 98 Q 205 93 200 93 Q 195 93 191 98 Z" fill="#c0392b" stroke="#4a1810" stroke-width="1.2"/>
-            <line x1="200" y1="94" x2="200" y2="116" stroke="#7b241c" stroke-width="0.9" opacity="0.85"/>
-            <circle cx="200" cy="102" r="0.9" fill="#f4d03f"/>
-            <circle cx="200" cy="107" r="0.9" fill="#f4d03f"/>
-            <circle cx="200" cy="112" r="0.9" fill="#f4d03f"/>
-            <path d="M 191 100 Q 185 102 183 110" stroke="#e8b48c" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <circle cx="183" cy="110" r="2.8" fill="#e8b48c" stroke="#a06e34" stroke-width="0.6"/>
-            <g>
-              <circle cx="200" cy="90" r="7" fill="#e8b48c" stroke="#a06e34" stroke-width="0.6"/>
-              <path d="M 193 88 Q 200 82 207 88 L 206.5 86 Q 200 83 193.5 86 Z" fill="#3d2410"/>
-              <ellipse cx="200" cy="84" rx="10" ry="2.2" fill="#6b3f1c"/>
-              <path d="M 193.5 84 Q 192.5 77 196 76 Q 200 75 204 76 Q 207.5 77 206.5 84 Z" fill="#a06e34" stroke="#6b3f1c" stroke-width="0.6"/>
-              <ellipse cx="200" cy="77" rx="7" ry="1.6" fill="#8b5a2b"/>
-              <circle cx="198" cy="90" r="1" fill="#1a1a1a"/>
-              <circle cx="202.5" cy="90" r="1" fill="#1a1a1a"/>
-              <path d="M 198.5 92.5 Q 200 94 201.5 92.5" stroke="#7b241c" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-            </g>
+
+        <!-- Cenários distantes por local -->
+        <g class="place-scenery place-scenery-0">
+          <path d="M -6 124 L 42 70 L 76 102 L 108 62 L 156 124 Z" fill="#3d7a8c" opacity="0.55"/>
+          <path d="M 244 124 L 298 66 L 338 100 L 370 74 L 406 124 Z" fill="#356b7d" opacity="0.5"/>
+          <polygon points="98,72 108,62 118,72 112,74 108,70 103,74" fill="#ffffff" opacity="0.85"/>
+          <polygon points="289,75 298,66 307,75 302,77 298,73 294,77" fill="#ffffff" opacity="0.8"/>
+          <g fill="#1e5c46">
+            <polygon points="8,124 18,96 28,124"/><polygon points="24,124 36,90 48,124"/><polygon points="44,124 53,100 62,124"/>
+            <polygon points="330,124 341,94 352,124"/><polygon points="348,124 361,88 374,124"/><polygon points="370,124 380,100 390,124"/>
           </g>
-          <g transform="translate(209, 100)"><g id="anglerArm"><path d="M 0 0 Q 8 -2 12 4" stroke="#e8b48c" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="12" cy="4" r="3.2" fill="#e8b48c" stroke="#a06e34" stroke-width="0.6"/></g></g>
-          <g transform="translate(213, 95)"><g id="rodGroup">
-            <path d="M 0 0 L 59 -47" stroke="#3d2410" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M 0 0 L 59 -47" stroke="#8b5a2b" stroke-width="1.2" stroke-linecap="round" opacity="0.9"/>
-            <ellipse cx="4" cy="-2" rx="4.5" ry="5.5" fill="#3d2410" stroke="#1a1a1a" stroke-width="0.8"/>
-            <circle cx="4" cy="-2" r="2.5" fill="#6b6b6b"/>
-            <path d="M -5 3 L 1 -2" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round"/>
-          </g></g>
+          <g fill="#2a7a5c" opacity="0.85">
+            <polygon points="16,124 25,102 34,124"/><polygon points="356,124 366,98 376,124"/>
+          </g>
+        </g>
+        <g class="place-scenery place-scenery-1">
+          <path d="M -6 124 Q 40 78 96 92 Q 140 102 168 124 Z" fill="#2e7d5b" opacity="0.75"/>
+          <path d="M 406 124 Q 362 74 304 88 Q 258 98 232 124 Z" fill="#256b4e" opacity="0.8"/>
+          <g>
+            <circle cx="34" cy="92" r="15" fill="#2f9e63"/><circle cx="56" cy="84" r="18" fill="#35b06e"/><circle cx="80" cy="94" r="13" fill="#2f9e63"/>
+            <rect x="53" y="96" width="6" height="22" rx="3" fill="#6b4423"/>
+            <circle cx="322" cy="88" r="16" fill="#2f9e63"/><circle cx="348" cy="80" r="19" fill="#35b06e"/><circle cx="372" cy="92" r="13" fill="#2a8f5a"/>
+            <rect x="345" y="92" width="6" height="24" rx="3" fill="#6b4423"/>
+          </g>
+        </g>
+        <g class="place-scenery place-scenery-2">
+          <path d="M 286 124 Q 330 104 374 112 Q 398 116 406 124 Z" fill="#3aa87c" opacity="0.8"/>
+          <path d="M 300 124 Q 338 112 406 124 Z" fill="#f2d492"/>
+          <path d="M 344 112 Q 346 92 356 82" stroke="#8a5a33" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g stroke="#2f9e63" stroke-width="3.4" fill="none" stroke-linecap="round">
+            <path d="M 356 82 Q 342 70 330 76"/><path d="M 356 82 Q 356 66 346 60"/>
+            <path d="M 356 82 Q 368 68 380 72"/><path d="M 356 82 Q 372 78 380 86"/>
+          </g>
+          <circle cx="352" cy="85" r="3" fill="#6b4423"/><circle cx="359" cy="86" r="2.6" fill="#6b4423"/>
+          <path d="M -6 124 Q 30 108 66 116 L 66 124 Z" fill="#f2d492" opacity="0.9"/>
+        </g>
+        <g class="place-scenery place-scenery-3">
+          <g opacity="0.85">
+            <path d="M 18 118 L 78 118 L 70 126 L 28 126 Z" fill="#22384c"/>
+            <rect x="34" y="104" width="13" height="14" rx="2" fill="#7a4a4a"/><rect x="47" y="104" width="13" height="14" rx="2" fill="#2e6b7a"/>
+            <rect x="40" y="96" width="12" height="9" rx="2" fill="#3a5c7a"/>
+            <rect x="62" y="98" width="5" height="16" fill="#22384c"/>
+            <ellipse cx="64" cy="94" rx="6" ry="3.4" fill="#ffffff" opacity="0.55"/>
+            <ellipse cx="72" cy="90" rx="8" ry="4" fill="#ffffff" opacity="0.4"/>
+          </g>
+          <path d="M 312 124 Q 348 106 406 124 Z" fill="#2e6b5e"/>
+          <g>
+            <polygon points="356,112 362,112 360,78 358,78" fill="#f4f1e6"/>
+            <polygon points="357.4,98 360.6,98 360.2,88 357.8,88" fill="#e4572e"/>
+            <rect x="355" y="72" width="8" height="7" rx="1.5" fill="#22384c"/>
+            <circle cx="359" cy="75.5" r="2.2" fill="#ffd166"/>
+            <polygon points="363,74 396,64 396,86" fill="#ffd166" opacity="0.16"/>
+          </g>
+        </g>
+        <g class="place-scenery place-scenery-4">
+          <polygon points="70,0 118,0 84,124 44,124" fill="#bfefff" opacity="0.05"/>
+          <polygon points="210,0 246,0 232,124 196,124" fill="#bfefff" opacity="0.04"/>
+          <polygon points="320,0 356,0 368,124 330,124" fill="#bfefff" opacity="0.05"/>
+          <path d="M -6 124 L -6 66 Q 30 44 62 70 Q 84 88 78 124 Z" fill="#0a1e33"/>
+          <path d="M 406 124 L 406 58 Q 368 40 338 66 Q 318 86 326 124 Z" fill="#0a1e33"/>
+          <g fill="#9fe8ff">
+            <circle cx="120" cy="40" r="1.6" opacity="0.7"/><circle cx="168" cy="24" r="1.2" opacity="0.5"/>
+            <circle cx="258" cy="46" r="1.5" opacity="0.6"/><circle cx="300" cy="28" r="1.1" opacity="0.5"/>
+            <circle cx="206" cy="66" r="1.3" opacity="0.45"/>
+          </g>
+        </g>
+
+        <rect class="water-grad" x="0" y="118" width="400" height="142" fill="url(#waterLake)"/>
+        <rect class="sky-tint" x="0" y="0" width="400" height="260" fill="#06182e" opacity="0"/>
+        <rect class="deep-tint" x="0" y="0" width="400" height="260" fill="#020d1f" opacity="0"/>
+
+        <g id="sunReflect" class="shimmer" fill="#ffd166">
+          <ellipse cx="330" cy="127" rx="17" ry="2.2" opacity="0.42"/>
+          <ellipse cx="326" cy="136" rx="12" ry="2" opacity="0.36"/>
+          <ellipse cx="334" cy="146" rx="15" ry="2.2" opacity="0.3"/>
+          <ellipse cx="327" cy="158" rx="10" ry="1.9" opacity="0.26"/>
+          <ellipse cx="333" cy="172" rx="13" ry="2" opacity="0.2"/>
+          <ellipse cx="328" cy="188" rx="9" ry="1.8" opacity="0.16"/>
+          <ellipse cx="332" cy="206" rx="11" ry="1.9" opacity="0.12"/>
+        </g>
+        <g id="moonReflect" class="shimmer" fill="#dfeaff" opacity="0">
+          <ellipse cx="330" cy="128" rx="20" ry="2.4" opacity="0.55"/>
+          <ellipse cx="330" cy="142" rx="15" ry="2.2" opacity="0.45"/>
+          <ellipse cx="330" cy="158" rx="19" ry="2.4" opacity="0.36"/>
+          <ellipse cx="330" cy="176" rx="13" ry="2" opacity="0.28"/>
+          <ellipse cx="330" cy="196" rx="16" ry="2.2" opacity="0.2"/>
+        </g>
+        <g class="place-scenery place-scenery-2" fill="#ffffff">
+          <polygon points="120,150 168,124 196,124 158,168" opacity="0.07"/>
+          <polygon points="216,176 262,124 286,124 252,190" opacity="0.06"/>
+        </g>
+        <g class="place-scenery place-scenery-3" fill="#ffffff">
+          <polygon points="96,168 140,124 164,124 130,182" opacity="0.05"/>
+          <polygon points="250,186 292,124 314,124 284,198" opacity="0.05"/>
+        </g>
+
+        <g id="waves1" opacity="0.55"><path d="M -50 122 q 25 -6 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0" fill="none" stroke="#d8f4ff" stroke-width="1.8" stroke-linecap="round"/></g>
+        <g id="waves2" opacity="0.35"><path d="M -50 130 q 30 -5 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/></g>
+        <g class="sparkles" fill="#ffffff">
+          <ellipse cx="52" cy="146" rx="7" ry="1.4" opacity="0.35"/><ellipse cx="118" cy="162" rx="9" ry="1.5" opacity="0.28"/>
+          <ellipse cx="300" cy="148" rx="8" ry="1.4" opacity="0.3"/><ellipse cx="356" cy="176" rx="10" ry="1.6" opacity="0.24"/>
+          <ellipse cx="84" cy="214" rx="11" ry="1.7" opacity="0.2"/><ellipse cx="268" cy="228" rx="12" ry="1.8" opacity="0.18"/>
+        </g>
+
+        <g class="bg-fish f1" opacity="0.4"><g transform="translate(60, 202)">
+          <path d="M -16 0 Q -6 -8 8 -5 Q 17 -2 17 0 Q 17 2 8 5 Q -6 8 -16 0 Z" fill="#9fd6ff"/>
+          <polygon points="15,-6 26,0 15,6" fill="#7ec8e3"/>
+          <path d="M -4 -6 Q 2 -11 8 -6" fill="#7ec8e3"/>
+          <circle cx="-10" cy="-1.4" r="1.5" fill="#0a2540"/>
         </g></g>
-        <path id="linePath" d="M 272 48 Q 288 120 250 180" stroke="#f4f4f4" stroke-width="0.9" fill="none" opacity="0.9" stroke-dasharray="2 1"/>
+        <g class="bg-fish f2" opacity="0.32"><g transform="translate(240, 234)">
+          <path d="M -20 0 Q -8 -10 10 -6 Q 21 -3 21 0 Q 21 3 10 6 Q -8 10 -20 0 Z" fill="#7ec8e3"/>
+          <polygon points="19,-8 32,0 19,8" fill="#5fb3d9"/>
+          <path d="M -2 -8 Q 5 -14 12 -7" fill="#5fb3d9"/>
+          <path d="M 2 -6 Q 5 0 2 6" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.5"/>
+          <circle cx="-13" cy="-1.8" r="1.8" fill="#0a2540"/>
+        </g></g>
+        <g class="bg-fish f3" opacity="0.26"><g transform="translate(150, 178)">
+          <path d="M -13 0 Q -5 -6.5 6 -4 Q 14 -2 14 0 Q 14 2 6 4 Q -5 6.5 -13 0 Z" fill="#b8e0f0"/>
+          <polygon points="12,-5 21,0 12,5" fill="#9fd6ff"/>
+          <circle cx="-8" cy="-1.2" r="1.2" fill="#0a2540"/>
+        </g></g>
+
+        <!-- Barco e pescador -->
+        <g id="boatGroup">
+          <ellipse class="wake-ring" cx="200" cy="158" rx="66" ry="6" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.35"/>
+          <ellipse class="wake-ring wake-ring-2" cx="200" cy="160" rx="52" ry="5" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.28"/>
+          <path d="M 140 162 Q 200 176 260 162 Q 244 184 200 185 Q 156 184 140 162 Z" fill="#041c2e" opacity="0.22"/>
+          <g class="boat-bob">
+            <path d="M 132 130 Q 128 120 142 118 L 258 118 Q 272 120 268 130 Q 258 152 226 157 Q 200 160 174 157 Q 142 152 132 130 Z" fill="url(#boatHull)" stroke="#3d2410" stroke-width="1.6"/>
+            <path d="M 138 134 Q 200 144 262 134" fill="none" stroke="#5e3a16" stroke-width="1.5" opacity="0.65"/>
+            <path d="M 146 144 Q 200 153 254 144" fill="none" stroke="#5e3a16" stroke-width="1.5" opacity="0.55"/>
+            <path d="M 140 127 Q 200 135 260 127" fill="none" stroke="#e6c48c" stroke-width="1.6" opacity="0.8"/>
+            <g fill="#3d2410" opacity="0.75">
+              <circle cx="156" cy="131" r="1.3"/><circle cx="182" cy="134" r="1.3"/><circle cx="208" cy="134.6" r="1.3"/>
+              <circle cx="234" cy="133" r="1.3"/><circle cx="252" cy="130" r="1.3"/>
+            </g>
+            <path d="M 130 124 Q 200 114 270 124 L 266 131 Q 200 122 134 131 Z" fill="url(#boatDeck)" stroke="#6b4423" stroke-width="1.2"/>
+            <path d="M 150 121.5 L 150 127 M 178 119.8 L 178 125.6 M 206 119.4 L 206 125.2 M 234 120.4 L 234 126.2" stroke="#8a5a33" stroke-width="1" opacity="0.55"/>
+            <rect x="184" y="116" width="34" height="7" rx="3" fill="#8a5a33" stroke="#54300f" stroke-width="1"/>
+            <g>
+              <rect x="146" y="104" width="17" height="15" rx="2.5" fill="#a9713a" stroke="#6b4423" stroke-width="1.1"/>
+              <path d="M 146 109 L 163 109 M 146 114 L 163 114" stroke="#6b4423" stroke-width="1" opacity="0.7"/>
+              <ellipse cx="154.5" cy="104" rx="7" ry="2.4" fill="#d9b280"/>
+            </g>
+            <g>
+              <path d="M 236 119 L 239 104 L 252 104 L 255 119 Z" fill="#3e7ca6" stroke="#26506e" stroke-width="1.2"/>
+              <ellipse cx="245.5" cy="104" rx="6.5" ry="2.2" fill="#bfe9ff"/>
+              <path d="M 246 103 Q 252 94 258 96 Q 254 102 249 104 Z" fill="#5fd0f7" stroke="#0d47a1" stroke-width="0.7"/>
+              <path d="M 237 110 L 254 110" stroke="#26506e" stroke-width="1.2" opacity="0.7"/>
+            </g>
+            <g fill="none" stroke="#d9b280" stroke-width="1.6" opacity="0.9">
+              <ellipse cx="226" cy="120" rx="7" ry="2.4"/>
+              <ellipse cx="226" cy="118.6" rx="5" ry="1.8"/>
+            </g>
+            <g>
+              <path d="M 140 120 L 136 96" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 136 96 L 146 96" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round"/>
+              <circle class="lantern-glow" cx="147" cy="105" r="17" fill="url(#lanternGrad)" opacity="0.35"/>
+              <path d="M 147 96 L 147 99" stroke="#3d2410" stroke-width="1.4"/>
+              <rect x="141.5" y="99" width="11" height="13" rx="2.5" fill="#2c3e50" stroke="#16222e" stroke-width="1"/>
+              <rect x="144" y="101.5" width="6" height="8" rx="1.6" fill="#ffd166"/>
+              <circle cx="147" cy="105.5" r="2" fill="#fff3c4"/>
+            </g>
+
+            <g id="anglerInner">
+              <path class="scarf" d="M 191 96 Q 178 98 172 108 Q 182 108 190 103 Z" fill="#e4572e"/>
+              <path d="M 190 118 L 188 126 L 198 126 L 199 118 Z" fill="#33526b"/>
+              <path d="M 201 118 L 202 126 L 212 126 L 210 118 Z" fill="#2b4760"/>
+              <path d="M 185 126 Q 185 130 190 130 L 199 130 Q 200 126 196 125.4 L 188 125.4 Q 185 125.4 185 126 Z" fill="#4a2f1d"/>
+              <path d="M 201 126 Q 201 130 206 130 L 215 130 Q 216 126 212 125.4 L 204 125.4 Q 201 125.4 201 126 Z" fill="#4a2f1d"/>
+              <path d="M 187 100 Q 186 116 189 120 L 211 120 Q 214 116 213 100 Q 208 94 200 94 Q 192 94 187 100 Z" fill="#1f7a8c" stroke="#14505e" stroke-width="1.2"/>
+              <path d="M 191 97 L 198 95.4 L 198 120 L 189.5 120 Q 188 108 191 97 Z" fill="#f59e0b"/>
+              <path d="M 209 97 L 202 95.4 L 202 120 L 210.5 120 Q 212 108 209 97 Z" fill="#f59e0b"/>
+              <path d="M 190 106 L 198 106 M 202 106 L 210 106" stroke="#ffe9a3" stroke-width="2.2"/>
+              <path d="M 189.6 113 L 198 113 M 202 113 L 210.4 113" stroke="#c77400" stroke-width="1.4" opacity="0.7"/>
+              <rect x="188.6" y="117.6" width="22.8" height="3.4" rx="1.6" fill="#54300f"/>
+              <rect x="196.6" y="117.9" width="6.8" height="2.8" rx="1" fill="#ffd166"/>
+              <path d="M 189 101 Q 181 105 179 114" stroke="#1f7a8c" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <circle cx="179" cy="115.5" r="3.4" fill="#f2c094" stroke="#c98a5a" stroke-width="0.7"/>
+              <circle cx="188.6" cy="88" r="2.6" fill="#f2c094"/>
+              <circle cx="211.4" cy="88" r="2.6" fill="#f2c094"/>
+              <circle cx="200" cy="87" r="11" fill="#f7c79b" stroke="#c98a5a" stroke-width="0.8"/>
+              <path d="M 190.4 90 Q 191 99 200 99.6 Q 209 99 209.6 90 Q 206 95.4 200 95.4 Q 194 95.4 190.4 90 Z" fill="#6b4423"/>
+              <ellipse cx="193.4" cy="90.6" rx="2.6" ry="1.7" fill="#f49b7a" opacity="0.75"/>
+              <ellipse cx="206.6" cy="90.6" rx="2.6" ry="1.7" fill="#f49b7a" opacity="0.75"/>
+              <circle cx="195.6" cy="86.4" r="1.5" fill="#22303c"/>
+              <circle cx="204.4" cy="86.4" r="1.5" fill="#22303c"/>
+              <circle cx="196.1" cy="85.9" r="0.5" fill="#ffffff"/>
+              <circle cx="204.9" cy="85.9" r="0.5" fill="#ffffff"/>
+              <path d="M 193.4 83.2 Q 195.6 82.2 197.6 83" stroke="#6b4423" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+              <path d="M 202.4 83 Q 204.4 82.2 206.6 83" stroke="#6b4423" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+              <path d="M 200 87.6 Q 201.2 89.4 199.8 90.4" stroke="#c98a5a" stroke-width="1" fill="none" stroke-linecap="round"/>
+              <path d="M 196.8 92.2 Q 200 94.4 203.2 92.2" stroke="#8a4b2a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+              <path d="M 188.8 80 Q 189 69 200 68.4 Q 211 69 211.2 80 Z" fill="#f2b134" stroke="#c98a1b" stroke-width="1"/>
+              <path d="M 189.2 77.4 Q 200 74.6 210.8 77.4 L 211 80.4 Q 200 77.8 189 80.4 Z" fill="#1f7a8c"/>
+              <ellipse cx="200" cy="80.6" rx="15.5" ry="3.2" fill="#f7c948" stroke="#c98a1b" stroke-width="0.9"/>
+            </g>
+            <g transform="translate(208, 101)"><g id="anglerArm">
+              <path d="M 0 0 Q 4 -3 6.4 -5.4" stroke="#1f7a8c" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <circle cx="6.6" cy="-5.6" r="3.5" fill="#f2c094" stroke="#c98a5a" stroke-width="0.7"/>
+            </g></g>
+            <g transform="translate(213, 95)"><g id="rodGroup">
+              <path d="M -7 5.6 L 59 -47" stroke="#4a2f1d" stroke-width="3" stroke-linecap="round"/>
+              <path d="M -7 5.6 L 59 -47" stroke="#a9713a" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="18" cy="-14.4" r="1.7" fill="none" stroke="#d9d9d9" stroke-width="0.9"/>
+              <circle cx="36" cy="-28.7" r="1.5" fill="none" stroke="#d9d9d9" stroke-width="0.9"/>
+              <circle cx="50" cy="-39.8" r="1.3" fill="none" stroke="#d9d9d9" stroke-width="0.9"/>
+              <path d="M -8.4 6.8 L -1.6 1.4" stroke="#22303c" stroke-width="4.4" stroke-linecap="round"/>
+              <ellipse cx="3.4" cy="-1.4" rx="4.6" ry="5.6" fill="#22303c" stroke="#101a24" stroke-width="0.9"/>
+              <circle cx="3.4" cy="-1.4" r="2.6" fill="#8fa6b8"/>
+              <circle cx="3.4" cy="-1.4" r="1.1" fill="#ffd166"/>
+              <path d="M 3.4 -1.4 L 8.6 2.6" stroke="#8fa6b8" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="9.2" cy="3.2" r="1.7" fill="#e4572e"/>
+            </g></g>
+          </g>
+        </g>
+
+        <!-- Primeiro plano por local -->
+        <g class="place-scenery place-scenery-0">
+          <g class="sway" stroke="#2a7a5c" stroke-width="2.6" fill="none" stroke-linecap="round">
+            <path d="M 14 196 Q 10 160 16 132"/><path d="M 24 198 Q 24 164 30 140"/><path d="M 34 196 Q 38 168 34 146"/>
+          </g>
+          <ellipse cx="16" cy="130" rx="3" ry="8" fill="#7a4a21"/>
+          <ellipse cx="30" cy="138" rx="2.6" ry="7" fill="#8a5a33"/>
+          <g>
+            <path d="M 92 222 a 15 5.5 0 1 0 30 0 a 15 5.5 0 1 0 -30 0" fill="#2f9e63"/>
+            <polygon points="107,222 122,218 122,226" fill="#0e5a74"/>
+            <circle cx="100" cy="218" r="3.4" fill="#f7a8c4"/><circle cx="100" cy="218" r="1.4" fill="#ffd166"/>
+            <ellipse cx="316" cy="158" rx="11" ry="4" fill="#2f9e63" opacity="0.9"/>
+            <circle cx="312" cy="155" r="2.4" fill="#f7a8c4"/>
+          </g>
+          <g class="dragonfly">
+            <ellipse cx="96" cy="108" rx="7" ry="2" fill="#bfe9ff" opacity="0.75" transform="rotate(-24 96 108)"/>
+            <ellipse cx="104" cy="104" rx="7" ry="2" fill="#bfe9ff" opacity="0.75" transform="rotate(20 104 104)"/>
+            <path d="M 94 112 L 108 100" stroke="#1f7a8c" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="109" cy="99" r="2" fill="#14505e"/>
+          </g>
+        </g>
+        <g class="place-scenery place-scenery-1">
+          <path d="M -4 150 L -4 84 Q 8 70 22 76 Q 38 82 36 100 L 32 150 Z" fill="#5b6b74"/>
+          <path d="M -4 108 Q 12 100 34 106 L 33 118 Q 12 112 -4 120 Z" fill="#4a5a64"/>
+          <path d="M 13 82 Q 19 80 21 90 L 20 148 Q 16 151 13 148 Z" fill="#d8f4ff" opacity="0.9"/>
+          <path d="M 16.6 88 L 16.2 144" stroke="#ffffff" stroke-width="1.6" opacity="0.8"/>
+          <circle cx="10" cy="80" r="8" fill="#35b06e"/><circle cx="26" cy="76" r="7" fill="#2f9e63"/>
+          <ellipse cx="18" cy="152" rx="19" ry="4.6" fill="#ffffff" opacity="0.55"/>
+          <circle cx="8" cy="148" r="2.4" fill="#ffffff" opacity="0.7"/><circle cx="28" cy="147" r="2" fill="#ffffff" opacity="0.7"/>
+          <g fill="#66788a">
+            <ellipse cx="66" cy="168" rx="17" ry="10"/><ellipse cx="336" cy="176" rx="20" ry="12"/><ellipse cx="372" cy="206" rx="24" ry="14"/>
+          </g>
+          <g fill="#8fa6b8">
+            <ellipse cx="60" cy="163" rx="10" ry="5.4"/><ellipse cx="329" cy="170" rx="12" ry="6.4"/>
+          </g>
+          <g fill="none" stroke="#ffffff" stroke-width="2" opacity="0.5">
+            <ellipse cx="66" cy="176" rx="22" ry="4.4"/><ellipse cx="336" cy="186" rx="26" ry="5"/>
+          </g>
+          <g class="current-flow" stroke="#d8f4ff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.38" stroke-dasharray="10 22">
+            <path d="M 40 196 Q 140 186 240 196"/>
+            <path d="M 90 222 Q 200 212 320 222"/>
+            <path d="M 20 238 Q 130 230 250 238"/>
+          </g>
+          <g class="sway" stroke="#2a7a5c" stroke-width="2.6" fill="none" stroke-linecap="round">
+            <path d="M 388 210 Q 384 178 390 154"/><path d="M 378 212 Q 378 184 372 164"/>
+          </g>
+        </g>
+        <g class="place-scenery place-scenery-2">
+          <path d="M -6 260 L -6 196 Q 44 178 92 202 Q 118 216 112 260 Z" fill="#f2d492"/>
+          <path d="M -6 202 Q 44 184 92 206" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.75" stroke-linecap="round"/>
+          <path d="M 6 206 Q 16 150 34 112" stroke="#8a5a33" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M 10 186 Q 20 184 26 188 M 16 162 Q 26 160 31 164 M 24 138 Q 33 136 37 140" stroke="#6b4423" stroke-width="2" fill="none"/>
+          <g class="sway" stroke="#2f9e63" stroke-width="4.6" fill="none" stroke-linecap="round">
+            <path d="M 36 110 Q 12 88 -8 96"/><path d="M 36 110 Q 24 82 4 74"/>
+            <path d="M 36 110 Q 44 82 64 76"/><path d="M 36 110 Q 60 94 78 104"/>
+            <path d="M 36 110 Q 56 108 66 120"/>
+          </g>
+          <circle cx="32" cy="114" r="4" fill="#6b4423"/><circle cx="41" cy="115" r="3.4" fill="#7a4a21"/>
+          <g fill="#f59e0b">
+            <path d="M 52 228 l 3.4 7 7.6 1 -5.5 5.2 1.4 7.5 -6.9 -3.7 -6.8 3.7 1.4 -7.5 -5.5 -5.2 7.6 -1 Z"/>
+          </g>
+          <ellipse cx="82" cy="240" rx="7" ry="4.6" fill="#f7a8c4"/>
+          <path d="M 77 240 Q 82 234 87 240" stroke="#e57ba0" stroke-width="1.4" fill="none"/>
+        </g>
+        <g class="place-scenery place-scenery-3">
+          <g class="buoy-bob">
+            <path d="M 352 158 L 366 158 L 362 172 L 356 172 Z" fill="#e4572e"/>
+            <path d="M 354.4 164 L 363.6 164 L 362.4 168 L 355.6 168 Z" fill="#ffffff"/>
+            <rect x="357.6" y="148" width="2.8" height="10" fill="#22384c"/>
+            <circle cx="359" cy="146" r="3" fill="#ffd166"/>
+            <ellipse cx="359" cy="174" rx="13" ry="3" fill="#ffffff" opacity="0.4"/>
+          </g>
+          <g fill="#ffffff" opacity="0.5">
+            <path d="M 40 168 q 8 -6 16 0 q -8 3 -16 0 Z"/>
+            <path d="M 308 204 q 9 -7 18 0 q -9 3.4 -18 0 Z"/>
+            <path d="M 96 232 q 10 -7 20 0 q -10 3.6 -20 0 Z"/>
+          </g>
+        </g>
+        <g class="place-scenery place-scenery-4">
+          <g class="jelly" opacity="0.92">
+            <path d="M 52 150 Q 52 132 66 132 Q 80 132 80 150 Q 73 145 66 150 Q 59 145 52 150 Z" fill="#c77dff" opacity="0.75"/>
+            <circle cx="66" cy="143" r="16" fill="url(#deepGlow)" opacity="0.5"/>
+            <path d="M 57 150 Q 54 164 58 176 M 66 151 Q 66 166 63 180 M 75 150 Q 78 164 74 176" stroke="#e0aaff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.8"/>
+          </g>
+          <g class="jelly jelly-2" opacity="0.85">
+            <path d="M 322 128 Q 322 114 333 114 Q 344 114 344 128 Q 338 124 333 128 Q 328 124 322 128 Z" fill="#4dd0e8" opacity="0.7"/>
+            <circle cx="333" cy="122" r="13" fill="url(#deepGlow)" opacity="0.45"/>
+            <path d="M 327 128 Q 325 140 328 150 M 334 129 Q 334 142 332 152 M 340 128 Q 342 140 339 150" stroke="#a8ecff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+          </g>
+          <g stroke-linecap="round" fill="none">
+            <path d="M 22 260 L 22 226 M 22 240 L 10 228 M 22 234 L 34 222 M 10 228 L 6 216 M 34 222 L 40 210" stroke="#ff6b9d" stroke-width="5"/>
+            <path d="M 52 260 L 52 236 M 52 248 L 42 238 M 52 244 L 62 234" stroke="#ff9f1c" stroke-width="4.4"/>
+            <path d="M 378 260 L 378 224 M 378 240 L 364 228 M 378 234 L 392 222 M 392 222 L 396 210" stroke="#9d4edd" stroke-width="5"/>
+            <path d="M 348 260 L 348 238 M 348 250 L 338 240 M 348 246 L 358 236" stroke="#ff6b9d" stroke-width="4.4"/>
+          </g>
+          <g class="sway" stroke="#1f9e7a" stroke-width="3.4" fill="none" stroke-linecap="round">
+            <path d="M 84 260 Q 78 232 86 212"/><path d="M 96 260 Q 100 238 94 220"/>
+            <path d="M 312 260 Q 306 234 314 216"/>
+          </g>
+          <g fill="#bfefff">
+            <circle class="bubble" cx="110" cy="226" r="2.6" opacity="0.65"/>
+            <circle class="bubble bubble-2" cx="124" cy="238" r="1.9" opacity="0.55"/>
+            <circle class="bubble bubble-3" cx="292" cy="230" r="2.3" opacity="0.6"/>
+            <circle cx="150" cy="196" r="1.3" opacity="0.5"/><circle cx="262" cy="186" r="1.2" opacity="0.45"/>
+            <circle cx="200" cy="222" r="1.4" opacity="0.4"/>
+          </g>
+          <ellipse cx="200" cy="252" rx="120" ry="10" fill="#7ef2e0" opacity="0.06"/>
+        </g>
+
+        <path id="linePath" d="M 272 48 Q 288 120 250 180" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.85" stroke-dasharray="2.4 1.4"/>
         <g transform="translate(250, 180)"><g id="floatInner">
-          <circle cx="0" cy="0" r="4.5" fill="#e74c3c" stroke="#fff" stroke-width="0.7"/>
-          <circle cx="0" cy="0" r="1.6" fill="#fff"/>
-          <line x1="0" y1="-4.5" x2="0" y2="-8" stroke="#333" stroke-width="0.9"/>
+          <ellipse cx="0" cy="4.6" rx="6" ry="1.8" fill="#ffffff" opacity="0.35"/>
+          <circle cx="0" cy="0" r="5" fill="#e4572e" stroke="#ffffff" stroke-width="0.9"/>
+          <path d="M -5 0 A 5 5 0 0 0 5 0 Z" fill="#ffffff"/>
+          <circle cx="-1.7" cy="-2.2" r="1.4" fill="#ffffff" opacity="0.85"/>
+          <line x1="0" y1="-5" x2="0" y2="-9.5" stroke="#22303c" stroke-width="1.1" stroke-linecap="round"/>
+          <circle cx="0" cy="-10" r="1.3" fill="#ffd166"/>
         </g></g>
         <g id="ripple" opacity="0" transform="translate(250, 180)"><circle cx="0" cy="0" r="5" fill="none" stroke="#fff" stroke-width="1.5"/></g>
-        <g id="splash" opacity="0" transform="translate(250, 180)"><circle cx="0" cy="0" r="20" fill="url(#splashGrad)"/></g>
+        <g id="splash" opacity="0" transform="translate(250, 180)">
+          <circle cx="0" cy="0" r="20" fill="url(#splashGrad)"/>
+          <circle cx="-13" cy="-9" r="2.2" fill="#d8f4ff"/>
+          <circle cx="11" cy="-13" r="2.6" fill="#d8f4ff"/>
+          <circle cx="3" cy="-17" r="1.8" fill="#ffffff"/>
+          <circle cx="-6" cy="-15" r="1.5" fill="#ffffff"/>
+        </g>
         <g transform="translate(250, 180)"><g id="jumpingFish">
-          <g transform="scale(1.7)">
-            <ellipse cx="0" cy="0" rx="12" ry="5" fill="url(#fishBody)" stroke="#0a2540" stroke-width="0.5"/>
-            <polygon points="10,-4 18,0 10,4" fill="url(#fishBody)" stroke="#0a2540" stroke-width="0.4"/>
-            <circle cx="-6" cy="-1" r="1" fill="#0a2540"/>
-            <circle cx="-6" cy="-1.4" r="0.3" fill="#fff"/>
+          <g transform="scale(1.8)">
+            <ellipse cx="0" cy="0" rx="12" ry="5.4" fill="url(#fishBody)" stroke="#0a2540" stroke-width="0.5"/>
+            <polygon points="10,-4.6 18.5,0 10,4.6" fill="url(#fishBody)" stroke="#0a2540" stroke-width="0.4"/>
+            <path d="M -3 -5 Q 2 -9.5 7 -4.6 Q 2 -3.6 -3 -5 Z" fill="#0d47a1" opacity="0.75"/>
+            <ellipse cx="-1" cy="2.2" rx="8" ry="2.6" fill="#ffffff" opacity="0.5"/>
+            <path class="jf-stripe" d="M 1 -5 Q 3.4 0 1 5" stroke="#0d47a1" stroke-width="1.7" fill="none" opacity="0.65"/>
+            <path class="jf-stripe" d="M 6 -4.4 Q 8.2 0 6 4.4" stroke="#0d47a1" stroke-width="1.5" fill="none" opacity="0.55"/>
+            <path d="M -4.6 -4 Q -2.6 0 -4.6 4" stroke="#0a2540" stroke-width="0.8" fill="none" opacity="0.6"/>
+            <circle cx="-7.4" cy="-1.2" r="1.35" fill="#0a2540"/>
+            <circle cx="-7.8" cy="-1.7" r="0.45" fill="#ffffff"/>
+            <ellipse cx="-9.6" cy="1.4" rx="1.7" ry="1" fill="#f49b7a" opacity="0.7"/>
           </g>
         </g></g>
+
+        <g id="weatherLayer"></g>
+        <rect x="0" y="0" width="400" height="260" fill="url(#vignetteGrad)" pointer-events="none"/>
       </svg>
       <div class="scene-status" id="sceneStatus">Pronto para pescar</div>
       <div class="scene-hud">
@@ -192,9 +512,9 @@
 <div id="modalOverlay"><div id="modalContent"></div></div>
 <div id="popupLayer"></div>
 
-<script src="js/core.js?v=14.3"></script>
-<script src="js/overlays.js?v=14.3"></script>
-<script src="js/main.js?v=14.3"></script>
-  <script src="js/v15_1.js?v=15.1"></script>
+<script src="js/core.js?v=15.2"></script>
+<script src="js/overlays.js?v=15.2"></script>
+<script src="js/main.js?v=15.2"></script>
+  <script src="js/v15_1.js?v=15.2"></script>
 </body>
 </html>
