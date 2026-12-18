@@ -17,7 +17,7 @@ function showFishDetail(gid) {
   const v = VARIANTS[variantId];
   const canAdd = f.rarity !== "Comum" && f.rarity !== "Incomum";
   showModal(`<div class="fish-detail">
-    <span class="fish-icon">${f.emoji}</span>
+    <span class="fish-icon">${fishArtSVG(f, "fish-art fish-art-lg")}</span>
     <h2>${f.name}${v.name ? `<span class="variant-tag ${v.tag}">${v.emoji} ${v.name}</span>` : ""}</h2>
     <div class="stat-line"><span>Raridade</span><b style="color:${RARITY[f.rarity].color}">${f.rarity}</b></div>
     <div class="stat-line"><span>Local</span><b>${places[pi].name}</b></div>

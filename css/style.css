@@ -1103,3 +1103,13 @@ button:focus-visible,.fishcard:focus-visible{outline:2px solid var(--pp-gold);ou
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   .lightning-flash,.lightning-bolt{display:none !important}
 }
+
+/* Arte dos peixes (SVG por espécie) */
+.fish-art{width:56px;height:35px;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.fish-art-sm{width:38px;height:24px}
+.fish-art-md{width:48px;height:30px;margin:0 auto}
+.fish-art-lg{width:132px;height:82px;margin:0 auto}
+.fish-emoji-fallback{font-size:28px;line-height:1}
+.fishcard .emoji .fish-art{margin:0 auto}
+.fish-detail .fish-icon{display:block;margin-bottom:8px}
+.aq-art{display:flex;justify-content:center;margin-bottom:2px}

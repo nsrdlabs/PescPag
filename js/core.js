@@ -916,6 +916,185 @@ const anglerArm   = document.getElementById("anglerArm");
 const anglerInner = document.getElementById("anglerInner");
 const weatherLayer = document.getElementById("weatherLayer");
 
+/* ============================================================
+   ARTE DOS PEIXES (visual) — desenho SVG por espécie.
+   Mapa separado dos dados de balanceamento: só forma e cor.
+   Se uma espécie não estiver no mapa, cai para o emoji atual.
+   ============================================================ */
+const FISH_ART = {
+  "Sardinha":        ["long",    "#9fc6d8", "#eef7fa", "#5b93ad", "stripes"],
+  "Lambari":         ["round",   "#f2c14e", "#fff3d6", "#e4572e", "bands"],
+  "Tilápia":         ["flat",    "#8a9a5b", "#e8ecd8", "#5c6e3c", "stripes"],
+  "Carpa":           ["round",   "#d9903f", "#f7e3c2", "#a85f1d", "scales"],
+  "Bagre":           ["catfish", "#6b7a8f", "#d7dee8", "#46536a", "spots"],
+  "Traíra":          ["long",    "#5c7350", "#dfe8d2", "#33452a", "spots"],
+  "Pacu":            ["flat",    "#b8c4c9", "#f2f5f6", "#7d929c", "plain"],
+  "Dourado do lago": ["round",   "#f5b921", "#ffedb3", "#d97c06", "stripes"],
+  "Piraíba":         ["catfish", "#7d8ca3", "#e6ebf2", "#4a5a73", "spots"],
+  "Peixe-Espírito":  ["special", "#bfe9ff", "#ffffff", "#7ec8e3", "glow"],
+  "Truta":           ["long",    "#7fb069", "#f4e9d8", "#e4572e", "spots"],
+  "Pirapitinga":     ["flat",    "#c94f4f", "#f7d9c9", "#8f2f2f", "plain"],
+  "Piranha":         ["round",   "#b8c9d1", "#f2b8a0", "#7d2a2a", "teeth"],
+  "Pintado":         ["catfish", "#d9d3c3", "#ffffff", "#3a3a3a", "spots"],
+  "Matrinxã":        ["long",    "#dfe7ea", "#ffffff", "#f2b134", "stripes"],
+  "Dourado":         ["round",   "#f7b731", "#fff0c2", "#c77400", "stripes"],
+  "Surubim":         ["catfish", "#a89a7d", "#efe8d8", "#5e5138", "bands"],
+  "Pirarucu":        ["long",    "#8c5a3c", "#e8cdb4", "#b03a2e", "scales"],
+  "Jaú Gigante":     ["catfish", "#5a6672", "#cfd8e0", "#333f4a", "plain"],
+  "Rio Encantado":   ["special", "#a8ecff", "#ffffff", "#4dd0e8", "glow"],
+  "Palhaço":         ["round",   "#ff8c42", "#ffd9b3", "#ffffff", "bands"],
+  "Sargentinho":     ["round",   "#f2d13d", "#fff8d6", "#22303c", "bands"],
+  "Robalo":          ["long",    "#a8bfc9", "#eef5f7", "#5e7f8f", "stripes"],
+  "Arraia":          ["ray",     "#b08968", "#e8dcc8", "#7a5a3e", "spots"],
+  "Peixe-espada":    ["sword",   "#4a7fb5", "#dbeaf7", "#2c4f73", "plain"],
+  "Garoupa":         ["round",   "#9a6b4f", "#e3cdb8", "#5e3f2a", "spots"],
+  "Mero gigante":    ["round",   "#6e7f5c", "#dde5d2", "#42512f", "spots"],
+  "Peixe-serra":     ["saw",     "#8fa6b8", "#e6eef4", "#55707f", "plain"],
+  "Tartaruga Anciã": ["turtle",  "#4e9a6b", "#d9ecd2", "#2f7a4d", "scales"],
+  "Sereia Coral":    ["special", "#ffd9ec", "#ffffff", "#ff8fb8", "glow"],
+  "Atum":            ["long",    "#3d6e9e", "#e8f1f7", "#f2b134", "stripes"],
+  "Cavala":          ["long",    "#4a9e8f", "#e6f4f0", "#1f5c4d", "stripes"],
+  "Barracuda":       ["long",    "#9fb6bd", "#eef4f5", "#5e737a", "teeth"],
+  "Peixe-voador":    ["round",   "#5fb3d9", "#e3f4fc", "#2c7fb5", "wings"],
+  "Espadarte":       ["sword",   "#33526b", "#d7e5ef", "#f2b134", "plain"],
+  "Albacora":        ["long",    "#5b84ae", "#eaf2f8", "#33526b", "plain"],
+  "Tubarão branco":  ["shark",   "#9fb6c4", "#f4f8fa", "#5e737a", "teeth"],
+  "Marlim azul":     ["sword",   "#2f5fb3", "#dbe9fb", "#7ec8e3", "stripes"],
+  "Baleia Jubarte":  ["whale",   "#4a6b8a", "#dbe7f0", "#2c4763", "plain"],
+  "Kraken":          ["squid",   "#7b4a9e", "#c9a8e8", "#4a2a73", "glow"],
+  "Peixe-lanterna":  ["lantern", "#33526b", "#8fa6b8", "#ffd166", "glow"],
+  "Peixe-víbora":    ["long",    "#4a3a5e", "#9a8ab0", "#c77dff", "teeth"],
+  "Enguia elétrica": ["eel",     "#f2d13d", "#fff3b3", "#e8a13d", "glow"],
+  "Peixe-martelo":   ["hammer",  "#8fa6b8", "#e6eef4", "#55707f", "plain"],
+  "Peixe-abissal":   ["lantern", "#2c3e5e", "#7d93ad", "#7ef2e0", "glow"],
+  "Tubarão-duende":  ["shark",   "#d9a8b6", "#f7e8ec", "#a86b7d", "teeth"],
+  "Lula Colossal":   ["squid",   "#c94f6d", "#f2c9d4", "#8f2f47", "spots"],
+  "Peixe-Dragão":    ["dragon",  "#3aa87c", "#d2f2e2", "#f2b134", "glow"],
+  "Leviatã Ancião":  ["dragon",  "#2c5e73", "#bfe0ea", "#7ef2e0", "glow"],
+  "Deus Abissal":    ["special", "#2c3e5e", "#7d93ad", "#c77dff", "glow"]
+};
+function fishArtSVG(fish, cls) {
+  const art = fish && FISH_ART[fish.name];
+  if (!art) return '<span class="fish-emoji-fallback">' + ((fish && fish.emoji) || "🐟") + "</span>";
+  const shape = art[0], body = art[1], belly = art[2], accent = art[3], pattern = art[4];
+  const eye = '<circle cx="17" cy="16.5" r="2.3" fill="#16222e"/><circle cx="16.3" cy="15.8" r="0.8" fill="#fff"/>';
+  const cheek = '<ellipse cx="13.5" cy="21.5" rx="2.8" ry="1.7" fill="#f49b7a" opacity="0.65"/>';
+  const mouth = '<path d="M 7.5 21.5 Q 10 23.2 12.5 21.8" stroke="#16222e" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.75"/>';
+  const teeth = '<path d="M 6 20.4 L 9 20.4 L 7.5 23.4 Z M 10 20.8 L 13 20.8 L 11.5 23.6 Z" fill="#ffffff" stroke="#c9d4dc" stroke-width="0.5"/>';
+  let pat = "";
+  if (pattern === "stripes") pat = '<path d="M 27 9 Q 30.5 20 27 31 M 36 8.6 Q 39.5 20 36 31.4 M 45 10.4 Q 48 20 45 29.6" stroke="' + accent + '" stroke-width="2.6" fill="none" opacity="0.55" stroke-linecap="round"/>';
+  else if (pattern === "bands") pat = '<path d="M 25 8 Q 29 20 25 32 L 32 32 Q 35.5 20 32 8 Z M 42 9.4 Q 45.5 20 42 30.6 L 48 29.4 Q 51 20 48 10.6 Z" fill="' + accent + '" opacity="0.9"/>';
+  else if (pattern === "spots") pat = '<g fill="' + accent + '" opacity="0.55"><circle cx="28" cy="14" r="2.2"/><circle cx="37" cy="22" r="2.7"/><circle cx="45" cy="13.5" r="2"/><circle cx="32" cy="27.5" r="1.8"/><circle cx="49" cy="24" r="1.7"/><circle cx="23" cy="23" r="1.6"/></g>';
+  else if (pattern === "scales") pat = '<g stroke="' + accent + '" stroke-width="1.5" fill="none" opacity="0.5"><path d="M 24 13 a 5 5 0 0 1 10 0 M 34 13 a 5 5 0 0 1 10 0 M 29 20 a 5 5 0 0 1 10 0 M 39 20 a 5 5 0 0 1 10 0 M 24 27 a 5 5 0 0 1 10 0 M 34 27 a 5 5 0 0 1 10 0"/></g>';
+  else if (pattern === "wings") pat = '<path d="M 30 15 Q 44 2 58 4 Q 50 14 38 19 Z" fill="' + accent + '" opacity="0.85"/><path d="M 28 24 Q 40 32 52 32 Q 44 25 34 21 Z" fill="' + accent + '" opacity="0.6"/>';
+  const glow = pattern === "glow" ? '<ellipse cx="32" cy="20" rx="29" ry="17" fill="' + accent + '" opacity="0.18"/><g fill="' + accent + '"><circle cx="8" cy="8" r="1.6"/><circle cx="56" cy="10" r="1.3"/><circle cx="50" cy="33" r="1.5"/></g>' : "";
+  const tail = '<path d="M 50 13 L 62 5.5 Q 59.5 20 62 34.5 L 50 27 Q 54 20 50 13 Z" fill="' + accent + '"/>';
+  const dorsal = '<path d="M 27 8.6 Q 35 2.5 43 7.4 Q 35 9.6 27 8.6 Z" fill="' + accent + '"/>';
+  const fin = '<path d="M 26 24 Q 33 29 31 34 Q 24 31 26 24 Z" fill="' + accent + '" opacity="0.9"/>';
+  let inner = "";
+  if (shape === "special") {
+    let symbol = '<text x="32" y="28.5" text-anchor="middle" font-size="21">' + (fish.emoji || "✨") + "</text>";
+    if (fish.name === "Peixe-Espírito") symbol = '<path d="M 32 7 L 35.4 16.6 L 45 20 L 35.4 23.4 L 32 33 L 28.6 23.4 L 19 20 L 28.6 16.6 Z" fill="' + accent + '"/><circle cx="32" cy="20" r="3" fill="#ffffff"/><path d="M 46 9 L 47.4 12.6 L 51 14 L 47.4 15.4 L 46 19 L 44.6 15.4 L 41 14 L 44.6 12.6 Z" fill="#ffffff" opacity="0.9"/>';
+    else if (fish.name === "Rio Encantado") symbol = '<polygon points="32,6 45,15 32,34 19,15" fill="' + accent + '"/><polygon points="32,6 38.5,15 32,34 25.5,15" fill="#ffffff" opacity="0.45"/><polygon points="19,15 45,15 38.5,15 32,6 25.5,15" fill="#ffffff" opacity="0.65"/><path d="M 19 15 L 45 15" stroke="#ffffff" stroke-width="1.4" opacity="0.8"/>';
+    else if (fish.name === "Sereia Coral") symbol = '<path d="M 32 33 Q 16 28 17.5 16 Q 19 7 32 6.5 Q 45 7 46.5 16 Q 48 28 32 33 Z" fill="' + accent + '"/><path d="M 32 32 L 32 8 M 32 32 L 23 10.5 M 32 32 L 41 10.5 M 32 32 L 18.6 19 M 32 32 L 45.4 19" stroke="#ffffff" stroke-width="1.5" opacity="0.65"/><circle cx="32" cy="27" r="4.6" fill="#ffffff"/><circle cx="30.4" cy="25.4" r="1.4" fill="#ffe3f0"/>';
+    else if (fish.name === "Deus Abissal") symbol = '<path d="M 13 20 Q 32 4.5 51 20 Q 32 35.5 13 20 Z" fill="#eaf6ff"/><circle cx="32" cy="20" r="9" fill="' + accent + '"/><circle cx="32" cy="20" r="4.6" fill="#12082a"/><circle cx="29.4" cy="16.8" r="1.8" fill="#ffffff"/><path d="M 20 10.5 L 17 6 M 32 7.6 L 32 3.4 M 44 10.5 L 47 6" stroke="' + accent + '" stroke-width="2" stroke-linecap="round"/>';
+    inner = glow + '<circle cx="32" cy="20" r="16.5" fill="' + body + '" opacity="0.35"/>' +
+      '<circle cx="32" cy="20" r="16.5" fill="none" stroke="' + accent + '" stroke-width="1.8" stroke-dasharray="3.5 3"/>' + symbol;
+  } else if (shape === "eel") {
+    inner = glow + '<path d="M 12 24 Q 24 10 36 20 Q 47 29 58 16" stroke="' + body + '" stroke-width="9.5" fill="none" stroke-linecap="round"/>' +
+      '<path d="M 12 24 Q 24 10 36 20 Q 47 29 58 16" stroke="' + accent + '" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.8" stroke-dasharray="1 7"/>' +
+      '<circle cx="11" cy="24.5" r="5.6" fill="' + body + '"/><circle cx="9.4" cy="23" r="1.7" fill="#16222e"/><circle cx="8.9" cy="22.5" r="0.6" fill="#fff"/>' +
+      '<path d="M 6.4 27.4 Q 9 29 11.6 27.6" stroke="#16222e" stroke-width="1.2" fill="none" stroke-linecap="round"/>';
+  } else if (shape === "ray") {
+    inner = '<path d="M 52 22 Q 60 26 62 34" stroke="' + accent + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M 3 20 Q 18 2.5 38 7.5 Q 55 11.5 55 20 Q 55 28.5 38 32.5 Q 18 37.5 3 20 Z" fill="' + body + '"/>' +
+      '<ellipse cx="30" cy="24" rx="15" ry="6" fill="' + belly + '" opacity="0.65"/>' + pat +
+      '<circle cx="16" cy="14.5" r="2" fill="#16222e"/><circle cx="24" cy="12.8" r="2" fill="#16222e"/>' +
+      '<path d="M 13 21 Q 17 23.4 21 21" stroke="#16222e" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+  } else if (shape === "turtle") {
+    inner = '<path d="M 20 30 Q 14 36 8 34 Q 13 28 20 27 Z M 44 30 Q 50 36 56 34 Q 51 28 44 27 Z" fill="' + body + '"/>' +
+      '<circle cx="11" cy="19" r="6" fill="' + body + '"/><circle cx="9.2" cy="17.6" r="1.7" fill="#16222e"/><circle cx="8.7" cy="17.1" r="0.6" fill="#fff"/>' +
+      '<path d="M 6.6 21.6 Q 9.4 23.2 12 21.8" stroke="#16222e" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M 16 27 Q 16 9 34 8 Q 52 9 52 27 Q 34 31 16 27 Z" fill="' + accent + '"/>' +
+      '<path d="M 21 24 Q 22 13 34 12.4 Q 46 13 47 24 Q 34 27.4 21 24 Z" fill="' + body + '"/>' +
+      '<g fill="none" stroke="' + accent + '" stroke-width="1.6" opacity="0.75"><circle cx="34" cy="19.4" r="5"/><path d="M 34 14.4 L 34 12.6 M 29.4 17 L 23 15 M 38.6 17 L 45 15 M 30 23 L 24 25 M 38 23 L 44 25"/></g>';
+  } else if (shape === "whale") {
+    inner = '<path d="M 52 16 Q 60 8 63 6 Q 61 14 58 18 Q 62 20 63 27 Q 57 25 52 21 Z" fill="' + accent + '"/>' +
+      '<path d="M 5 21 Q 12 8 34 8 Q 52 8 55 18 Q 56 27 42 31 Q 18 34 8 27 Q 4 24 5 21 Z" fill="' + body + '"/>' +
+      '<path d="M 10 26 Q 28 31 46 27 Q 34 33 20 31 Q 12 29.6 10 26 Z" fill="' + belly + '"/>' +
+      '<path d="M 14 28.6 Q 28 31.6 42 28.8 M 17 30.8 Q 28 33 39 31" stroke="' + accent + '" stroke-width="1.2" fill="none" opacity="0.55"/>' +
+      '<path d="M 30 26 Q 37 31 35 36 Q 28 33 30 26 Z" fill="' + accent + '"/>' +
+      '<circle cx="16" cy="19" r="2.2" fill="#16222e"/><circle cx="15.3" cy="18.3" r="0.75" fill="#fff"/>' +
+      '<path d="M 8 23.4 Q 13 25.6 18 24" stroke="#16222e" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+      '<g fill="#bfe9ff"><circle cx="24" cy="4.6" r="1.7"/><circle cx="29" cy="3" r="1.3"/><circle cx="19.4" cy="3.2" r="1.2"/></g>';
+  } else if (shape === "squid") {
+    inner = glow + '<g stroke="' + body + '" stroke-width="3.6" fill="none" stroke-linecap="round">' +
+      '<path d="M 16 14 Q 7 10 4.5 15"/><path d="M 15 20 Q 5.5 19 3.5 24"/><path d="M 16 26 Q 8 30 5.5 34.5"/></g>' +
+      '<path d="M 14 20 Q 20 5 40 5.5 Q 56 6.5 61 20 Q 56 33.5 40 34.5 Q 20 35 14 20 Z" fill="' + body + '"/>' +
+      '<path d="M 44 7 Q 54 2.5 60 6 Q 54 11 46 11.4 Z M 44 33 Q 54 37.5 60 34 Q 54 29 46 28.6 Z" fill="' + accent + '"/>' +
+      '<ellipse cx="36" cy="26" rx="15" ry="6.4" fill="' + belly + '" opacity="0.55"/>' + pat +
+      '<circle cx="23" cy="17.5" r="3.6" fill="#ffffff"/><circle cx="22.4" cy="17.8" r="2.1" fill="#16222e"/><circle cx="21.7" cy="17.1" r="0.7" fill="#fff"/>';
+  } else if (shape === "hammer") {
+    inner = tail + dorsal +
+      '<path d="M 16 20 Q 24 9.5 44 11 Q 54 12.4 54 20 Q 54 27.6 44 29 Q 24 30.5 16 20 Z" fill="' + body + '"/>' +
+      '<ellipse cx="36" cy="25.4" rx="14" ry="4.6" fill="' + belly + '" opacity="0.8"/>' +
+      '<rect x="5" y="9" width="13" height="22" rx="6.5" fill="' + body + '"/>' +
+      '<circle cx="11.5" cy="12.6" r="2" fill="#16222e"/><circle cx="11.5" cy="27.4" r="2" fill="#16222e"/>' +
+      '<path d="M 8.6 20 Q 11.5 22 14.4 20" stroke="#16222e" stroke-width="1.3" fill="none" stroke-linecap="round"/>' + fin;
+  } else if (shape === "dragon") {
+    inner = glow + '<path d="M 50 13 L 62 4 Q 58 14 60 20 Q 58 26 62 36 L 50 27 Q 54 20 50 13 Z" fill="' + accent + '"/>' +
+      '<path d="M 24 9 L 29 2.6 L 33 8.4 L 39 2.8 L 42 8.8 L 48 4.6 L 48 11 Q 36 6.4 24 9 Z" fill="' + accent + '"/>' +
+      '<path d="M 5 20 Q 13 7 34 7.4 Q 50 8 53 20 Q 50 32 34 32.6 Q 13 33 5 20 Z" fill="' + body + '"/>' +
+      '<ellipse cx="30" cy="26.4" rx="16" ry="5.4" fill="' + belly + '" opacity="0.75"/>' +
+      '<path d="M 13 10.4 Q 9 4.5 4.5 3.6 M 19 8.8 Q 17 3 13 1.6" stroke="' + accent + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M 9 24 Q 4 27 2.5 31 M 12 26.4 Q 8 30 7.4 34" stroke="' + accent + '" stroke-width="1.7" fill="none" stroke-linecap="round" opacity="0.85"/>' +
+      eye + teeth;
+  } else if (shape === "lantern") {
+    inner = glow + tail +
+      '<path d="M 18 11 Q 15 3.5 24 2.6" stroke="' + accent + '" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="26" cy="2.8" r="5.4" fill="' + accent + '" opacity="0.3"/><circle cx="26" cy="2.8" r="2.7" fill="' + accent + '"/>' +
+      '<path d="M 5 20 Q 12 6.5 33 6.5 Q 50 6.5 53.5 20 Q 50 33.5 33 33.5 Q 12 33.5 5 20 Z" fill="' + body + '"/>' +
+      '<ellipse cx="30" cy="27" rx="16" ry="5.6" fill="' + belly + '" opacity="0.7"/>' +
+      '<circle cx="17" cy="16" r="2.7" fill="#ffffff"/><circle cx="16.4" cy="16.3" r="1.6" fill="#16222e"/>' + teeth + fin;
+  } else if (shape === "catfish") {
+    inner = tail + dorsal +
+      '<path d="M 4 20 Q 8 7 28 7.4 Q 48 8 53 20 Q 48 32 28 32.6 Q 8 33 4 20 Z" fill="' + body + '"/>' +
+      '<ellipse cx="29" cy="27" rx="17" ry="5.4" fill="' + belly + '" opacity="0.75"/>' + pat +
+      '<path d="M 7 17 Q 2 14.5 0.8 11 M 7 23.4 Q 2 26 0.8 29.4 M 10 15 Q 5.5 11 6 7.6 M 10 25.4 Q 5.5 29.4 6 32.8" stroke="' + accent + '" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
+      eye + mouth + fin;
+  } else if (shape === "shark") {
+    inner = '<path d="M 50 13 L 62 4.5 Q 58.5 14 60 20 Q 58.5 26 62 35.5 L 50 27 Q 54 20 50 13 Z" fill="' + accent + '"/>' +
+      '<path d="M 28 9.4 L 37 1.8 L 42 9.8 Q 35 7.8 28 9.4 Z" fill="' + accent + '"/>' +
+      '<path d="M 3.5 20.6 Q 14 8 36 8.6 Q 51 9.4 54 20 Q 51 30.6 36 31.4 Q 14 32 3.5 20.6 Z" fill="' + body + '"/>' +
+      '<path d="M 9 25.4 Q 28 30.6 48 26.4 Q 40 32.4 24 31.6 Q 12 30.4 9 25.4 Z" fill="' + belly + '"/>' +
+      '<path d="M 22 13.4 Q 24.4 20 22 26.6 M 26.4 12.8 Q 28.8 20 26.4 27.2" stroke="' + accent + '" stroke-width="1.6" fill="none" opacity="0.7"/>' +
+      eye + teeth + fin;
+  } else if (shape === "sword" || shape === "saw") {
+    const bill = shape === "sword"
+      ? '<path d="M 13 18.6 L 0.8 16.8 L 13 21.4 Z" fill="' + accent + '"/>'
+      : '<path d="M 13 18.2 L 0.8 17.4 L 13 21.8 Z" fill="' + accent + '"/><path d="M 3 17.6 L 3.6 20.4 M 6 17.9 L 6.6 20.7 M 9 18.2 L 9.6 21" stroke="' + accent + '" stroke-width="1.3"/>';
+    inner = tail + dorsal + bill +
+      '<path d="M 12 20 Q 20 9 40 10.4 Q 52 11.6 53.5 20 Q 52 28.4 40 29.6 Q 20 31 12 20 Z" fill="' + body + '"/>' +
+      '<ellipse cx="34" cy="25.4" rx="14" ry="4.4" fill="' + belly + '" opacity="0.8"/>' + pat +
+      '<circle cx="19" cy="16.8" r="2.2" fill="#16222e"/><circle cx="18.3" cy="16.1" r="0.75" fill="#fff"/>' + fin;
+  } else if (shape === "flat") {
+    inner = '<path d="M 46 14 L 58 7 Q 56 20 58 33 L 46 26 Q 49.5 20 46 14 Z" fill="' + accent + '"/>' +
+      '<path d="M 8 20 Q 12 4.5 30 4.5 Q 47 4.5 49 20 Q 47 35.5 30 35.5 Q 12 35.5 8 20 Z" fill="' + body + '"/>' +
+      '<ellipse cx="29" cy="27.4" rx="14" ry="6" fill="' + belly + '" opacity="0.7"/>' + pat + eye + cheek + mouth + fin;
+  } else if (shape === "long") {
+    inner = tail + dorsal +
+      '<path d="M 4 20 Q 16 9.5 38 10.6 Q 52 11.6 53.5 20 Q 52 28.4 38 29.4 Q 16 30.5 4 20 Z" fill="' + body + '"/>' +
+      '<ellipse cx="30" cy="25.2" rx="17" ry="4.6" fill="' + belly + '" opacity="0.8"/>' + pat + eye + cheek +
+      (pattern === "teeth" ? teeth : mouth) + fin;
+  } else { /* round */
+    inner = glow + tail + dorsal +
+      '<path d="M 5 20 Q 11 6 32 6 Q 50 6 53.5 20 Q 50 34 32 34 Q 11 34 5 20 Z" fill="' + body + '"/>' +
+      '<ellipse cx="30" cy="27.4" rx="16" ry="5.8" fill="' + belly + '" opacity="0.75"/>' + pat + eye + cheek +
+      (pattern === "teeth" ? teeth : mouth) + fin;
+  }
+  return '<svg class="' + (cls || "fish-art") + '" viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + inner + "</svg>";
+}
+
 const LINE_REST = "M 272 48 Q 288 120 250 180";
 const LINE_REEL = "M 272 48 Q 275 110 265 90";
 
@@ -944,7 +1123,7 @@ function sceneBite() {
   rippleGrp.innerHTML = '<circle cx="0" cy="0" r="5" fill="none" stroke="#fff" stroke-width="1.5"/>';
   setTimeout(() => rippleGrp.setAttribute("opacity", "0"), 1000);
 }
-function sceneCatch(isCrit, isVariant) {
+function sceneCatch(isCrit, isVariant, fishName) {
   let status = isCrit ? "⚡ PERFEITO!" : "✅ Fisgado!";
   if (isVariant) status = "🎨 VARIANTE!";
   sceneSetStatus(status, isCrit || isVariant ? "crit" : null);
@@ -964,13 +1143,20 @@ function sceneCatch(isCrit, isVariant) {
   jumpingFish.classList.remove("go", "escape");
   const fishBodyPath = jumpingFish.querySelector("ellipse");
   const fishTail = jumpingFish.querySelector("polygon");
+  const art = fishName && FISH_ART[fishName];
   if (isCrit || isVariant) {
     fishBodyPath.setAttribute("fill", "url(#fishBodyCrit)");
     fishTail.setAttribute("fill", "url(#fishBodyCrit)");
+  } else if (art && art[0] !== "special") {
+    fishBodyPath.setAttribute("fill", art[1]);
+    fishTail.setAttribute("fill", art[3]);
   } else {
     fishBodyPath.setAttribute("fill", "url(#fishBody)");
     fishTail.setAttribute("fill", "url(#fishBody)");
   }
+  jumpingFish.querySelectorAll(".jf-stripe").forEach(el => {
+    el.setAttribute("stroke", art && !isCrit && !isVariant ? art[3] : "#0d47a1");
+  });
   void jumpingFish.offsetWidth;
   jumpingFish.classList.add("go");
   linePath.setAttribute("d", LINE_REEL);
@@ -1283,7 +1469,7 @@ function resolveCatch() {
     grantChest(isRare ? "silver" : "wood");
   }
 
-  sceneCatch(isCrit, isVariant);
+  sceneCatch(isCrit, isVariant, f.name);
 
   let variantClass = "gold";
   if (isVariant) {

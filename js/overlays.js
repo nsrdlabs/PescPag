@@ -135,7 +135,7 @@ function renderOverlayBook() {
       const variantId = state.variantStats[gid] || "normal";
       const v = VARIANTS[variantId];
       cards.push(`<div class="fishcard ${found ? "" : "lock"} ${rc}" data-gid="${gid}">
-        <div class="emoji">${found ? f.emoji : "❓"}${variantId !== "normal" ? `<span class="variant-badge">${v.emoji}</span>` : ""}</div>
+        <div class="emoji">${found ? fishArtSVG(f, "fish-art") : "❓"}${variantId !== "normal" ? `<span class="variant-badge">${v.emoji}</span>` : ""}</div>
         <small>${found ? f.name : "?????"}</small>
         <small style="opacity:.6">${found ? "x" + stats.count : "—"}</small>
       </div>`);
@@ -336,7 +336,7 @@ function renderOverlayMap() {
     const fishesHtml = p.fishes.map((f, fi) => {
       const gid = p.id + ":" + fi;
       const found = state.discovered.includes(gid);
-      return `<div class="lc-fish ${found ? "found" : ""}">${found ? f.emoji : "❓"}</div>`;
+      return `<div class="lc-fish ${found ? "found" : ""}">${found ? fishArtSVG(f, "fish-art fish-art-sm") : "❓"}</div>`;
     }).join("");
 
     html += `<div class="loc-card ${isCurrent ? "active" : ""} ${isLocked ? "locked" : ""}">
@@ -405,7 +405,7 @@ function renderOverlayAquarium() {
       const [pi, fi] = gid.split(":").map(Number);
       const f = places[pi].fishes[fi];
       html += `<div class="card" data-aq="${idx}" style="cursor:pointer;padding:8px;text-align:center;min-width:60px">
-        <div style="font-size:22px">${f.emoji}</div>
+        <div class="aq-art">${fishArtSVG(f, "fish-art fish-art-md")}</div>
         <small style="font-size:9px">${f.name.split(" ")[0]}</small>
       </div>`;
     });
